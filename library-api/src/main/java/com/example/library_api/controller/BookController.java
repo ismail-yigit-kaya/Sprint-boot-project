@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/books")
@@ -21,8 +20,12 @@ public class BookController {
     }
 
     @GetMapping
-     List<Book> getBooks() {
-        return bookService.getAllBooks();
+     List<Book> getBooks(@RequestBody (required = false) String title) {
+        if (title == null){
+            return bookService.getAllBooks();
+        }
+        return bookService.getBookByTitle(title);
+
     }
 
     @PostMapping
@@ -31,7 +34,7 @@ public class BookController {
     }
 
     @GetMapping("/{Id}")
-     Optional<Book> getBookId(@PathVariable Long Id){
+    Book getBookId(@PathVariable Long Id){
         return bookService.getBookById(Id);
     }
 

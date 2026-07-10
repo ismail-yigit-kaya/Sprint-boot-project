@@ -22,8 +22,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
-import java.util.Optional;
-
 
 @Service
 
@@ -93,10 +91,14 @@ public class BookService {
     }
 
 
-    public Optional<Book> getBookById(Long Id){
+    public Book getBookById(Long Id){
 
-        return bookRepository.findById(Id);
+        return bookRepository.findById(Id).orElseThrow(() -> new RuntimeException("Kitap bulunamadı"));
 
+    }
+
+    public List<Book> getBookByTitle(String title){
+        return List.of(bookRepository.findByTitle(title));
     }
 
 
